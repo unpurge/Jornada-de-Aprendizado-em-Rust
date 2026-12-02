@@ -10,25 +10,62 @@ fn mensagem() {
 }
 
 fn main() {
+    let mut vetor: Vec<String> = Vec::new();
     loop {
         mensagem();
         let mut resposta: String = String::new();
         io::stdin().read_line(&mut resposta).unwrap();
-        let resposta = resposta.trim();
-        let resposta = resposta.parse::<i32>().unwrap_or_default();
-        let mut vetor: Vec<f32> = Vec::new();
+        //let resposta: Result = resposta.trim().parse::<i32>().unwrap_or_default();
+        let resposta: Result<i32, _> = resposta.trim().parse();
 
         match resposta {
-            1 => {
-                print!("Informe um valor: ");
+            Ok(1) => {
+                print!("Informe um item: ");
                 io::stdout().flush().unwrap();
-                let mut valor = String::new();
-                io::stdin().read_line(&mut valor).unwrap();
-                let valor = valor.trim().parse::<f32>().unwrap();
-                vetor.push(valor);
+                let mut texto = String::new();
+                io::stdin().read_line(&mut texto).unwrap();
+                vetor.push(texto.trim().to_string());
             }
-            4 => exit(0),
-            _ => println!("Tente outro valor."),
+            Ok(2) => loop {
+                if vetor.is_empty() == true {
+                    println!("O Vetor está VAZIO!!!");
+                    break;
+                }
+                for (i, item) in vetor.iter().enumerate() {
+                    println!("{i} - {item}. ")
+                }
+                print!("Qual o número do item você quer retirar: ");
+                io::stdout().flush().unwrap();
+                let mut valor: String = String::new();
+                io::stdin().read_line(&mut valor).unwrap();
+
+                match valor.trim().parse::<usize>() {
+                    Ok(x) if x <= vetor.len() => {
+                        let removido = vetor.remove(x);
+                        println!("Item: {removido} removido.");
+                    }
+                    Ok(y) if y > vetor.len() => {
+                        println!("Índice fora do intervalo.");
+                        break;
+                    }
+                    Ok(_) => println!("Tente Novamente."),
+                    Err(erro) => println!("Erro: {erro}."),
+                }
+            },
+            Ok(3) => {
+                if vetor.is_empty() == true {
+                    println!("O Vetor está VAZIO!!!");
+                    break;
+                }
+                for (i, item) in vetor.iter().enumerate() {
+                    println!("{i} - {item}. ");
+                }
+            }
+            Ok(4) => {
+                println!("Saindo...");
+                exit(0);
+            }
+            _ => println!("Valor não encontrado."),
         }
     }
 }
