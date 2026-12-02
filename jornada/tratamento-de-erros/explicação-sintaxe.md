@@ -1,7 +1,3 @@
-use std::io;
-use std::io::Write;
-
-fn main() {
     // ---------- expect ----------
     let a = "3".parse::<i32>().expect("Erro. \n");
     /* programa paralisa em processo, caso der erro.
@@ -27,9 +23,6 @@ fn main() {
           Bool: false.
      *NÃO* paralisa em processo, caso der erro.
      *NÃO* pode ter argumento/valor dentro dos parenteses desta função.*/
-
-    println!("{a}\n{b}\n{c}\n{d}");
-    io::stdout().flush().unwrap();
 
     // ---------- match ----------
     // o match, é como "if" e "switch", em C.
@@ -74,7 +67,5 @@ fn main() {
     Se der "Ok" ou "Some", ? retorna algum tipo ou valor para a variável.
     Caso der "Err" ou "None", o ? da return Err(e) ou None, e quebra a função na hora.
     
-
     panic!("Erro. Saindo forçadamente...\n");
-
-}
+    -> Encerra o programa no exato momento forçadamente.

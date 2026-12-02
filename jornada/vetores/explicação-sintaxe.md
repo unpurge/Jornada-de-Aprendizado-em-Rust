@@ -1,4 +1,3 @@
-fn main() {
     // aviso
     Para vetores que se alteram no código, é necessario a variável ser criada com "mut", para ser mútavel.
     Funções que retornam em formato de opção, devem imprimir a variável com {:?}.
@@ -48,4 +47,3 @@ fn main() {
     for x in v.iter() -> apenas lê o vetor.
     for x in v.iter_mut() -> pode alterar os valores do vetor, mas não consome os valores.
     for x in variável.into_iter() -> os valores são consumidos/perdidos.
-}
