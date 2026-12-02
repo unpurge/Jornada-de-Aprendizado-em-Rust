@@ -1,0 +1,8 @@
+[package]
+name = "inventário-de-loja"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "inventário-de-loja"
+path = "código.rs"

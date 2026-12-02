@@ -1,0 +1,8 @@
+[package]
+name = "sistema-de-notas"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "sistema-de-notas"
+path = "código.rs"
